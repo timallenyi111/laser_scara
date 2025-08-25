@@ -1,0 +1,84 @@
+<?xml version="1.0" ?>
+<robot name="Simple" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="materials.xacro" />
+<xacro:include filename="Simple.trans" />
+<xacro:include filename="Simple.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.002111851264722961 0.06154350737713883 1.0871069068250172e-17" rpy="0 0 0"/>
+    <mass value="1.6732387515210994"/>
+    <inertia ixx="0.004088" iyy="0.003581" izz="0.004144" ixy="-0.000173" iyz="-0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://laser_scara/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://laser_scara/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Arm_1_1">
+  <inertial>
+    <origin xyz="-0.11302787601149777 0.012699999999999989 1.159477507130005e-16" rpy="0 0 0"/>
+    <mass value="0.7059604231752097"/>
+    <inertia ixx="0.000463" iyy="0.010877" izz="0.01049" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.127 -0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://laser_scara/meshes/Arm_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.127 -0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://laser_scara/meshes/Arm_1_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Arm_2_1">
+  <inertial>
+    <origin xyz="-0.19208696975827927 -0.00019815514417678703 5.82456288157939e-16" rpy="0 0 0"/>
+    <mass value="0.7260888841322525"/>
+    <inertia ixx="0.000695" iyy="0.010254" izz="0.010601" ixy="-0.001056" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.3048 -0.1524 -0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://laser_scara/meshes/Arm_2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.3048 -0.1524 -0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://laser_scara/meshes/Arm_2_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 2" type="continuous">
+  <origin xyz="0.0 0.127 0.0" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="Arm_1_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="Revolute 3" type="continuous">
+  <origin xyz="-0.3048 0.0254 0.0" rpy="0 0 0"/>
+  <parent link="Arm_1_1"/>
+  <child link="Arm_2_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+</robot>
