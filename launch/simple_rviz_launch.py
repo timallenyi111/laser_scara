@@ -12,12 +12,12 @@ def generate_launch_description():
     urdf_file = os.path.join(
         get_package_share_directory('laser_scara'),
         'urdf',
-        'Simple.urdf'
+        'laser_scara.urdf'
     )
     rviz_file = os.path.join(
         get_package_share_directory('laser_scara'),
         'urdf',
-        'simple_arm.rviz'
+        'laser_scara.rviz'
     )
 
 
@@ -32,11 +32,18 @@ def generate_launch_description():
             executable='robot_state_publisher',
             name='robot_state_publisher',
             output='screen',
-            parameters=[{'robot_description': open(urdf_file).read()}]
+            parameters=[{'robot_description': open(urdf_file).read()}],
+            arguments=[urdf_file]
         ),
+        #Node(
+        #    package='joint_state_publisher',
+        #    executable='joint_state_publisher',
+        #    name='joint_state_publisher',
+        #    output='screen'
+        #),
         Node(
-            package='joint_state_publisher',
-            executable='joint_state_publisher',
+            package='laser_scara',
+            executable='joint_state_publisher_node',
             name='joint_state_publisher',
             output='screen'
         ),

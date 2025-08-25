@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<?xml-model href="https://raw.githubusercontent.com/ros/urdfdom/master/xsd/urdf.xsd" ?>
+<robot name="laser_scara">
+	<link name="base_link">
+		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0" />
+			<geometry>
+				<mesh filename="package://laser_scara/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="Gray">
+				<color rgba="0.7 0.7 0.7 1.0"/>
+			</material>
+		</visual>
+	</link>
+	
+	<link name="arm_1">
+		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0" />
+			<geometry>
+				<mesh filename="package://laser_scara/meshes/arm_1.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="Gray">
+				<color rgba="0.7 0.7 0.7 1.0"/>
+			</material>
+		</visual>
+	</link>
+	
+	<link name="arm_2">
+		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0" />
+			<geometry>
+				<mesh filename="package://laser_scara/meshes/arm_2.stl" scale="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="Gray">
+				<color rgba="0.7 0.7 0.7 1.0"/>
+			</material>
+		</visual>
+	</link>
+	
+	<link name="laser">
+		<visual>
+			<origin xyz="0 0 0" rpy="0 0 0" />
+			<geometry>
+				<box size="0.001 0.001 0.001"/>
+			</geometry>
+			<material name="Red">
+				<color rgba="1 0 0 1.0"/>
+			</material>
+		</visual>
+	</link>
+	
+	<joint name="revolute_1" type="revolute">
+		<origin xyz="0 0 0.09" rpy="0 0 0"/>
+		<parent link="base_link"/>
+		<child link="arm_1"/>
+		<axis xyz="0 0 1"/>
+		<limit effort="1" velocity="6.3" lower="0" upper="6.28"/>
+	</joint>
+	
+	<joint name="revolute_2" type="revolute">
+		<origin xyz="0.305 0 0.06" rpy="0 0 0"/>
+		<parent link="arm_1"/>
+		<child link="arm_2"/>
+		<axis xyz="0 0 1"/>
+		<limit effort="1" velocity="6.3" lower="0" upper="6.28"/>
+	</joint>
+	<joint name="laser_fixed" type="fixed">
+		<origin xyz="0.305 0 -0.1595" rpy="0 0 0"/>
+		<parent link="arm_2"/>
+		<child link="laser"/>
+	</joint>
+</robot>

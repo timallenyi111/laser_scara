@@ -16,7 +16,7 @@ lw_2 = math.pow(lw, 2)
 
 # angles used to find joint angles
 g2 = math.acos((lw_2-l1_2-l2_2)/(-2*l1*l2))
-g1 = math.asin((l2*math.sin(g2))/lw)
+g1 = math.acos((l2_2-lw_2-l1_2)/(-2*lw*l1))
 beta = math.atan2(wy, wx)
 
 print('G1 = ' + str(g1) + '\n')

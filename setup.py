@@ -15,7 +15,10 @@ setup(
         ('share/' + package_name + '/meshes', [
             'meshes/Arm_1_1.stl',
             'meshes/Arm_2_1.stl',
-            'meshes/base_link.stl'
+            'meshes/base_link.stl',
+            'meshes/orig_base_link.stl',
+            'meshes/arm_1.stl',
+            'meshes/arm_2.stl'
         ]),
         (os.path.join('share', package_name, 'urdf'), glob('urdf/*.urdf')),
         (os.path.join('share', package_name, 'launch'), glob('launch/*.py')),
@@ -30,6 +33,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
+            'joint_state_publisher_node = laser_scara.joint_state_publisher_node:main'
         ],
     },
 )
